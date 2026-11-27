@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairness is a choice, not a metric — Daniel Wlazło</title>
+<meta name="description" content="One credit model passes two fairness tests and fails two others. Where the AI Act leaves the choice of definition open, and how to make and document that choice, with figures from a seeded synthetic portfolio.">
+<link rel="canonical" href="https://datadeer.pl/notes/fairness-is-a-choice.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/style.css">
+
+<meta property="og:title" content="Fairness is a choice, not a metric">
+<meta property="og:description" content="One credit model passes two fairness tests and fails two others. The AI Act names the goal, not the definition. The rest is a choice to document.">
+<meta property="og:url" content="https://datadeer.pl/notes/fairness-is-a-choice.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://datadeer.pl/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:author" content="Daniel Wlazło">
+<meta property="article:published_time" content="2026-11-27">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Fairness is a choice, not a metric",
+  "description": "One credit model passes two fairness tests and fails two others. Where the AI Act leaves the choice of definition open, and how to make and document that choice, with figures from a seeded synthetic portfolio.",
+  "url": "https://datadeer.pl/notes/fairness-is-a-choice.html",
+  "mainEntityOfPage": "https://datadeer.pl/notes/fairness-is-a-choice.html",
+  "datePublished": "2026-11-27",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://datadeer.pl/#person",
+    "name": "Daniel Wlazło",
+    "url": "https://datadeer.pl/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "datadeer.pl",
+    "url": "https://datadeer.pl/"
+  }
+}
+</script>
+</head>
+<body dir="ltr" data-md-color-scheme="default">
+<script>(function(){var s=null;try{s=localStorage.getItem("datadeer.palette")}catch(e){}if(s!=="slate"&&s!=="default"){s=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"slate":"default"}document.body.setAttribute("data-md-color-scheme",s)})();</script>
+
+<input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+<a href="#article" class="md-skip">Skip to content</a>
+<label class="md-overlay" for="__drawer"></label>
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Open navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <a href="/" title="Daniel Wlazło" class="md-header__button md-logo" aria-label="datadeer.pl">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><rect x="2" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="11" y="3" width="3" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="1" y="5" width="4" height="1"/><rect x="11" y="5" width="4" height="1"/><rect x="0" y="6" width="2" height="1"/><rect x="3" y="6" width="10" height="1"/><rect x="14" y="6" width="2" height="1"/><rect x="3" y="7" width="10" height="1"/><rect x="3" y="8" width="2" height="1"/><rect x="6" y="8" width="4" height="1"/><rect x="11" y="8" width="2" height="1"/><rect x="4" y="9" width="8" height="1"/><rect x="5" y="10" width="6" height="1"/><rect x="5" y="11" width="6" height="1"/><rect x="6" y="12" width="4" height="1"/><rect x="7" y="13" width="2" height="1"/></g></svg>
+    </a>
+    <div class="md-header__title"><a href="/">datadeer.pl</a></div>
+    <button class="md-header__button md-icon md-header__option" type="button" data-md-component="palette" aria-label="Switch color scheme" title="Switch color scheme">
+      <svg class="md-icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <svg class="md-icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+    </button>
+    <div class="md-header__source">
+      <a href="https://github.com/wlazlod" title="Go to GitHub" class="md-source" data-md-component="source">
+        <div class="md-source__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg>
+        </div>
+        <div class="md-source__repository">
+          wlazlod
+          <ul class="md-source__facts"><li>open-source XAI &amp; credit-risk tools</li></ul>
+        </div>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+
+  <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+    <nav class="md-nav md-nav--primary" aria-label="Navigation">
+      <span class="md-nav__title">
+        <span class="md-nav__button md-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><rect x="2" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="11" y="3" width="3" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="1" y="5" width="4" height="1"/><rect x="11" y="5" width="4" height="1"/><rect x="0" y="6" width="2" height="1"/><rect x="3" y="6" width="10" height="1"/><rect x="14" y="6" width="2" height="1"/><rect x="3" y="7" width="10" height="1"/><rect x="3" y="8" width="2" height="1"/><rect x="6" y="8" width="4" height="1"/><rect x="11" y="8" width="2" height="1"/><rect x="4" y="9" width="8" height="1"/><rect x="5" y="10" width="6" height="1"/><rect x="5" y="11" width="6" height="1"/><rect x="6" y="12" width="4" height="1"/><rect x="7" y="13" width="2" height="1"/></g></svg></span>
+        datadeer.pl
+      </span>
+      <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="/" class="md-nav__link">Overview</a></li>
+        <li class="md-nav__item md-nav__item--section">
+          <span class="md-nav__label">Notes</span>
+          <ul class="md-nav__list">
+            <li class="md-nav__item"><a href="/notes/discriminatory-uncertainty.html" class="md-nav__link">Discriminatory uncertainty</a></li>
+            <li class="md-nav__item"><a href="/notes/shap-values-are-not-points.html" class="md-nav__link">Why SHAP values are not points</a></li>
+            <li class="md-nav__item"><a href="/notes/treecf.html" class="md-nav__link">treecf: counterfactuals you can act on</a></li>
+            <li class="md-nav__item"><a href="/notes/four-questions-responsible-ai.html" class="md-nav__link">Four questions before an algorithm decides</a></li>
+            <li class="md-nav__item"><a href="/notes/fairness-is-a-choice.html" class="md-nav__link md-nav__link--active">Fairness is a choice, not a metric</a></li>
+          </ul>
+        </li>
+        <li class="md-nav__item md-nav__item--section">
+          <span class="md-nav__label">Teaching</span>
+          <ul class="md-nav__list">
+            <li class="md-nav__item"><a href="/didactics/data-mining.html" class="md-nav__link">Data Mining (SGH)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+    <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+      <span class="md-nav__title">Table of contents</span>
+      <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ai-act" class="md-nav__link">What the AI Act asks for</a></li>
+        <li class="md-nav__item"><a href="#measure" class="md-nav__link">1. You cannot measure it cleanly</a></li>
+        <li class="md-nav__item"><a href="#remove" class="md-nav__link">2. Removing a feature does not remove it</a></li>
+        <li class="md-nav__item"><a href="#metrics" class="md-nav__link">3. The metrics exclude each other</a></li>
+        <li class="md-nav__item"><a href="#room" class="md-nav__link">4. There is more room than it seems</a></li>
+        <li class="md-nav__item"><a href="#documented" class="md-nav__link">5. A documented choice</a></li>
+        <li class="md-nav__item"><a href="#beyond-scoring" class="md-nav__link">Beyond scoring: what transfers</a></li>
+        <li class="md-nav__item"><a href="#sources" class="md-nav__link">Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <article id="article" class="md-content md-typeset" data-md-component="content">
+    <div class="md-content__inner">
+
+      <h1 id="fairness-is-a-choice">Fairness is a choice, not a metric<a class="headerlink" href="#fairness-is-a-choice" title="Permanent link">&para;</a></h1>
+
+      <p class="doc-meta"><code>November 2026</code> <code>note</code> <code>~ 17 min read</code> <code>from the talk &ldquo;Fairness to wyb&oacute;r, nie metryka&rdquo;</code></p>
+
+      <div class="admonition abstract">
+        <p class="admonition-title">Abstract</p>
+        <p>One credit model, at one cutoff, passes two standard fairness tests and fails two others. The AI Act names the goal &mdash; detect, prevent and mitigate bias &mdash; but not the definition, the threshold or the reference population. This note goes through four places where a &ldquo;technical metric&rdquo; turns out to be a choice: whom we measure on, whether removing an attribute removes it, which definitions can hold together, and how much room a modelling team really has. What comes out is not a &ldquo;fair model&rdquo; but a choice that is written down. The figures run on a seeded synthetic portfolio; code included.</p>
+      </div>
+
+      <p>Is this model fair? Take one PD model. It estimates the probability that a customer will not repay, and above a cutoff the application is declined. Two groups of applicants, A and B, differ in a protected attribute: age, sex, where they live. Four people ask four reasonable questions about it.</p>
+
+      <ol>
+        <li><strong>Does the model use the attribute?</strong> No, it is not an input. Fairness through unawareness: pass.</li>
+        <li><strong>Does &ldquo;PD 10%&rdquo; mean 10% in both groups?</strong> Yes. Calibration within groups: pass.</li>
+        <li><strong>Do we approve both groups equally often?</strong> No. Demographic parity: fail.</li>
+        <li><strong>Do we reject good clients equally often?</strong> No. Equalized odds: fail.</li>
+      </ol>
+
+      <figure>
+        <img src="/assets/img/fair/verdicts-light.svg#only-light" alt="Three panels for one PD model: calibration curves of groups A and B on the diagonal, approval rate 55% in group A and 89% in group B, good clients rejected 42% in group A and 10% in group B" loading="lazy">
+        <img src="/assets/img/fair/verdicts-dark.svg#only-dark" alt="Three panels for one PD model: calibration curves of groups A and B on the diagonal, approval rate 55% in group A and 89% in group B, good clients rejected 42% in group A and 10% in group B" loading="lazy">
+        <figcaption>One model, one cutoff. A synthetic portfolio of 200&nbsp;000 applicants, 30% of them in group&nbsp;A, scored by an XGBoost PD model that never sees the group and approves below a predicted PD of 10%. The predicted PD matches the observed default rate in both groups (left). Group&nbsp;A is approved 55% of the time and group&nbsp;B 89% (centre). Of the clients who went on to repay, the model rejects 42% in group&nbsp;A and 10% in group&nbsp;B (right).</figcaption>
+      </figure>
+
+      <p>Two passes and two fails, for the same model at the same cutoff, and all four verdicts are true at once. This is not a bug in the code. These are four different definitions of what &ldquo;fair&rdquo; means. Each has its advocates and each protects something that matters. Until now, choosing among them was the modelling team&rsquo;s internal affair. From 2&nbsp;December 2027 credit scoring falls under the AI Act&rsquo;s high&#8209;risk obligations, and the choice stops being private.</p>
+
+      <p>This note is the written version of my talk at Data Science Summit 2026 in Warsaw. The talk argued one thing: wherever a fairness question looks like a technical metric, there is a choice underneath it, and somebody bears its cost. I build credit&#8209;risk models at Allegro Pay, so the examples come from scoring. The note picks up where the third question of <a href="/notes/four-questions-responsible-ai.html">Four questions before an algorithm decides about people</a> stopped.</p>
+
+      <h2 id="ai-act">What the AI Act asks for, and what it leaves open<a class="headerlink" href="#ai-act" title="Permanent link">&para;</a></h2>
+
+      <p>Credit scoring of natural persons is a high&#8209;risk use under Annex&nbsp;III, point&nbsp;5(b), of Regulation (EU) 2024/1689; detecting financial fraud is carved out. High&#8209;risk status brings the provider&rsquo;s obligations: risk management, data governance, technical documentation, human oversight, post&#8209;market monitoring. Three provisions deal with bias directly.</p>
+
+      <ul>
+        <li><strong>Art.&nbsp;10, data.</strong> Examine the data for possible biases and put in place measures to detect, prevent and mitigate them. The data sets have to be representative of the persons or groups the system is intended to be used on.</li>
+        <li><strong>Art.&nbsp;4a, sensitive data.</strong> Special categories of personal data (Art.&nbsp;9 GDPR) may exceptionally be processed where that is strictly necessary to detect and correct bias. The Digital Omnibus moved this rule here from Art.&nbsp;10(5).</li>
+        <li><strong>Art.&nbsp;11 and Annex&nbsp;IV, documentation.</strong> The technical documentation has to describe, among other things, the key design choices, the trade&#8209;offs made, and the metrics for potentially discriminatory impacts.</li>
+      </ul>
+
+      <p>What appears nowhere: <em>which</em> definition of fairness, <em>what</em> threshold, measured against <em>which</em> population. The goal is named. The method is not.</p>
+
+      <p>The method was meant to arrive through harmonised standards. The Act entered into force on 1&nbsp;August 2024, with the Annex&nbsp;III obligations originally due on 2&nbsp;August 2026. The Digital Omnibus on AI (Regulation (EU) 2026/1744, July 2026) moved them to 2&nbsp;December 2027, mainly because the harmonised standards that CEN&#8209;CENELEC JTC&nbsp;21 is writing were not ready; their deadline is now February 2027. Applying a harmonised standard gives a presumption of conformity, so the standards matter. But the one on bias is still in the works, and even a finished standard will fix the process, not the choice of values.</p>
+
+      <p>Regulation is also not the only reason to care. A refusal limits a person&rsquo;s access to financial services and feeds into the next institution&rsquo;s decision. The second Consumer Credit Directive (Art.&nbsp;6) prohibits discrimination in access to credit. One screenshot saying &ldquo;my husband got a limit ten times higher&rdquo; is enough to turn a model into a news story. And a rejected good client is lost revenue, while a model that is weaker in one subgroup misprices risk there. A large part of &ldquo;fairness&rdquo; is simply <strong>model quality in subgroups</strong>, and a lender has that interest with or without a regulator.</p>
+
+      <p>The rest of this note puts four questions to the model above. <em>Measurement</em>: whom do we compute on? <em>Repair</em>: is it enough to remove the attribute? <em>Metrics</em>: can all four tests pass? <em>Choice</em>: what can we actually do? Each time, what looked like a technical metric turns out to be a choice.</p>
+
+      <h2 id="measure">1. You cannot measure it cleanly<a class="headerlink" href="#measure" title="Permanent link">&para;</a></h2>
+
+      <p><strong>Whom are we measuring?</strong> A regulator thinks about the population of a country. A lender&rsquo;s metrics live at the bottom of a funnel: the population of Poland, of whom some use Allegro, of whom some apply for Allegro Pay, of whom some are accepted, of whom, months later, we know who repaid. People drop out at every stage, through self&#8209;selection, pre&#8209;screening rules and the model&rsquo;s own decision. The make&#8209;up of each group changes from stage to stage, and the same metric gives a different answer at each level. Which level is the &ldquo;right&rdquo; one is a decision, not a fact.</p>
+
+      <p><strong>Can applicants stand in for everyone?</strong> Suppose we want to know how the model would treat all users, and we have its assessment only for those who applied. Kasia is 24, lives in Krak&oacute;w and applied. Ola is 24, lives in Krak&oacute;w and did not. The standard fix is reweighting: there are fewer 24&#8209;year&#8209;old applicants from Krak&oacute;w than 24&#8209;year&#8209;olds in Krak&oacute;w, so each applicant gets a larger weight and counts for those who did not apply. The trouble is that Kasia applied because she needs credit now, and needing credit is related to risk. Ola does not need it. Same demographics, different risk. Behavioural data from the platform help a little; about the whole population we know only age and address, from the statistical office. An assumption always remains, and it has to be written down. How much the choice of population can move a result &mdash; one model, impact ratios from 0.62 to 0.88 &mdash; is in the <a href="/notes/four-questions-responsible-ai.html#fair">previous note</a>.</p>
+
+      <p><strong>We know the truth only for the accepted.</strong> The fourth verdict above, how many good clients we reject, needs the repayment outcome of the rejected as well. In practice it does not exist; this is the selective labels problem (Lakkaraju et al., 2017). What a lender can compute is the metric among the people an earlier policy approved. Groups that were rejected more often in the past leave less data behind, so the next model may judge them worse. The AI Act names this loop itself: Art.&nbsp;10(2)(f) asks for bias to be examined &ldquo;especially where data outputs influence inputs for future operations&rdquo;.</p>
+
+      <p>A simulation can do what a lender cannot: look up what happened to the people who were declined. Suppose the previous policy was a three&#8209;feature bureau scorecard that approved 60% of applicants, and outcomes exist only for those it approved.</p>
+
+      <figure>
+        <img src="/assets/img/fair/labels-light.svg#only-light" alt="Share of good clients rejected by group, computed on applicants approved by the old policy and on all applicants" loading="lazy">
+        <img src="/assets/img/fair/labels-dark.svg#only-dark" alt="Share of good clients rejected by group, computed on applicants approved by the old policy and on all applicants" loading="lazy">
+        <figcaption>The same model, measured twice. Among the applicants the old policy approved, the only ones with a known outcome, the model rejects 24% of group&nbsp;A&rsquo;s good clients and 1% of group&nbsp;B&rsquo;s. Over every applicant it is 42% and 10%. The old policy approved 27% of group&nbsp;A and 74% of group&nbsp;B, so group&nbsp;A is 30% of the applicants but 14% of the people the metric can see.</figcaption>
+      </figure>
+
+      <p>The measurable version understates both rates and the gap between them: 23 points instead of 32. Nothing was computed wrongly. It was computed on the people an earlier decision left visible.</p>
+
+      <p><strong>Reject inference exists, and has problems of its own.</strong> The idea is to give each rejected applicant an estimated outcome, for example from the credit bureau, and to train on everyone. It assumes a rejected applicant would have behaved with us as they did elsewhere. That cannot be checked on the rejected. And it brings other lenders&rsquo; decisions into our labels.</p>
+
+      <p><strong>Against which attributes can we measure at all?</strong> From customer data a Polish lender knows age and sex (both are encoded in the PESEL national ID number) and the address. It does not collect what Art.&nbsp;9 GDPR protects: ethnic origin, religion, health, disability, sexual orientation. For an attribute we do not hold there are three options, and each has a price.</p>
+
+      <ul>
+        <li><strong>Ask.</strong> A voluntary survey, which Art.&nbsp;4a makes room for. But who answers? The responses are self&#8209;selected too.</li>
+        <li><strong>Approximate.</strong> Use a proxy such as the address or the surname, as BISG does in the United States. The proxy&rsquo;s error differs between groups, so the fairness metric carries a bias of its own (Chen et al., 2019).</li>
+        <li><strong>Do not measure.</strong> Legally the simplest. It also means we know nothing about bias against those groups.</li>
+      </ul>
+
+      <h2 id="remove">2. Removing a feature does not remove it<a class="headerlink" href="#remove" title="Permanent link">&para;</a></h2>
+
+      <p>The model above passes the first test: the protected attribute is not an input. It can still be read back from the inputs the model does have. On the synthetic portfolio a plain logistic regression recovers the group from the model&rsquo;s nine features with an AUC of 0.98; the length of the credit file alone reaches 0.94. A pass on unawareness guarantees nothing.</p>
+
+      <p>Is that bad? It depends on the attribute.</p>
+
+      <p><strong>If it is genuinely related to risk</strong>, cutting out its proxies breaks the model. Remove the five features that give the group away on their own (file length, inquiries, active loans, instalment share, tenure) and refit. The group is now hard to recover (AUC 0.62) and the approval gap falls from 34 points to 7, which looks like a repair. But the model now predicts an average PD of 7.8% for group&nbsp;A, whose members default 11.0% of the time, and 6.5% for group&nbsp;B, who default 5.1% of the time. The gap closed because the model stopped measuring risk correctly, and its power fell from 44 to 35 Gini points on the way.</p>
+
+      <p><strong>If it should not influence the decision at all</strong>, then being able to reconstruct it is the problem. Sex is such an attribute for us: we decided that it should have no bearing on a credit decision. In one of our models every feature on its own carried a weak signal, nothing suspicious. Together, shopping behaviour plus the credit report made sex clearly recoverable. The model did not go to production in that form. The simulation reproduces the pattern:</p>
+
+      <figure>
+        <img src="/assets/img/fair/proxy-light.svg#only-light" alt="AUC of recovering sex from each of sixteen candidate features separately and from all of them together" loading="lazy">
+        <img src="/assets/img/fair/proxy-dark.svg#only-dark" alt="AUC of recovering sex from each of sixteen candidate features separately and from all of them together" loading="lazy">
+        <figcaption>Weak alone, strong together. In the simulation sex has no effect on default and is in no model; it only shifts what people buy and, slightly, how they use credit. No single candidate feature recovers it with an AUC above 0.69, and thirteen of the sixteen stay at or below 0.57. All sixteen together reach 0.83.</figcaption>
+      </figure>
+
+      <p>Two remarks on that test. Which category an attribute belongs to, related to risk or not allowed to matter, is settled by a decision and not by a test. And the test was possible only because sex is in our monitoring data even though it is not in the model. For the Art.&nbsp;9 attributes, which we do not collect at all, no such test can be run.</p>
+
+      <h2 id="metrics">3. The metrics exclude each other<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+
+      <p>Definitions of group fairness come in three families. Here <code>A</code> is the group, <code>Y</code> the actual default, <code>&#374;</code> a rejection by the model and <code>p&#770;</code> the predicted PD.</p>
+
+      <div class="md-table-wrap">
+      <table>
+        <thead><tr><th>Definition</th><th>Formally</th><th>In words</th><th>Close to</th><th>The model above</th></tr></thead>
+        <tbody>
+          <tr><td>Demographic parity</td><td><code>P(&#374;=1&nbsp;|&nbsp;A=a) = P(&#374;=1&nbsp;|&nbsp;A=b)</code></td><td>the same approval rate in every group</td><td>anti&#8209;discrimination law, public opinion</td><td>fails</td></tr>
+          <tr><td>Equalized odds</td><td><code>P(&#374;=1&nbsp;|&nbsp;Y=y,&nbsp;A=a) = P(&#374;=1&nbsp;|&nbsp;Y=y,&nbsp;A=b)</code></td><td>a client who will repay has the same chances whatever the group</td><td>the customer</td><td>fails</td></tr>
+          <tr><td>Calibration within groups</td><td><code>P(Y=1&nbsp;|&nbsp;p&#770;=p,&nbsp;A=a) = p</code></td><td>a PD of 5% means 5%, whoever you are</td><td>risk, finance, pricing</td><td>passes</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p><strong>The impossibility theorem.</strong> Outside trivial cases the three cannot hold together (<a href="https://arxiv.org/abs/1610.07524">Chouldechova, 2017</a>; <a href="https://arxiv.org/abs/1609.05807">Kleinberg, Mullainathan &amp; Raghavan, 2017</a>). The proof fits in a picture. Take 100 clients in each group.</p>
+
+      <ol>
+        <li>Group&nbsp;A contains more bad clients: 20 against 5. That is the data, not the model.</li>
+        <li>We want equal errors, so we reject the same share of bad clients in both groups: 60%, which is 12 and 3.</li>
+        <li>The model is calibrated. A PD means the same in both groups, so the share of bad clients among the rejected is the same, say a half. For every bad client rejected, one good client is rejected.</li>
+      </ol>
+
+      <figure>
+        <img src="/assets/img/fair/impossibility-light.svg#only-light" alt="Two grids of 100 clients. Group A: 12 bad rejected, 8 bad approved, 12 good rejected, 68 good approved. Group B: 3 bad rejected, 2 bad approved, 3 good rejected, 92 good approved" loading="lazy">
+        <img src="/assets/img/fair/impossibility-dark.svg#only-dark" alt="Two grids of 100 clients. Group A: 12 bad rejected, 8 bad approved, 12 good rejected, 68 good approved. Group B: 3 bad rejected, 2 bad approved, 3 good rejected, 92 good approved" loading="lazy">
+        <figcaption>Twelve rejected bad clients in group&nbsp;A bring twelve good ones with them; three in group&nbsp;B bring three. Of group&nbsp;A&rsquo;s good clients 12 in 80 are rejected, 15%. Of group&nbsp;B&rsquo;s, 3 in 95, or 3%.</figcaption>
+      </figure>
+
+      <p>More bad clients means more rejected good ones. Good clients from group&nbsp;A are rejected more often, unless both groups default at the same rate or the model is perfect. In general <code>FPR&nbsp;=&nbsp;p/(1&minus;p)&nbsp;&middot;&nbsp;(1&minus;PPV)/PPV&nbsp;&middot;&nbsp;TPR</code>, where <code>p</code> is the group&rsquo;s default rate, <code>PPV</code> the share of bad clients among the rejected, <code>TPR</code> the share of bad clients rejected and <code>FPR</code> the share of good clients rejected. Calibration is simplified here to an equal PPV. Hold PPV and TPR equal across groups and a higher <code>p</code> forces a higher FPR. The model from the opening obeys the same arithmetic:</p>
+
+      <div class="md-table-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Default rate <code>p</code></th><th>Bad among rejected (PPV)</th><th>Bad clients rejected (TPR)</th><th>Good clients rejected (FPR)</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>11.0%</td><td>16.0%</td><td>64.6%</td><td>42.2%</td></tr>
+          <tr><td>B</td><td>5.1%</td><td>14.6%</td><td>31.7%</td><td>9.9%</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>With a default rate twice as high and nearly the same PPV, something has to give. Here both error rates do: the model rejects more of group&nbsp;A&rsquo;s bad clients and far more of its good ones.</p>
+
+      <p><strong>The calibration requirement chooses for us.</strong> A lender does not come to this trade&#8209;off with a free hand.</p>
+
+      <ol>
+        <li>The PD <em>has</em> to be calibrated. Pricing, provisions under IFRS&nbsp;9 and the model policy all depend on it.</li>
+        <li>There is one cutoff for everyone. Separate thresholds per group would be direct discrimination.</li>
+        <li>Group&nbsp;A more often has a high PD, including the clients who will repay, so more of them land beyond the cutoff.</li>
+      </ol>
+
+      <figure>
+        <img src="/assets/img/fair/density-light.svg#only-light" alt="Distribution of predicted PD among clients who repaid, for groups A and B, with the 10% cutoff; group A's distribution lies further right" loading="lazy">
+        <img src="/assets/img/fair/density-dark.svg#only-dark" alt="Distribution of predicted PD among clients who repaid, for groups A and B, with the 10% cutoff; group A's distribution lies further right" loading="lazy">
+        <figcaption>Predicted PD of the clients who went on to repay. Both curves come from the same calibrated model and meet the same 10% cutoff. Group&nbsp;A&rsquo;s curve lies further to the right, so 42% of its good clients fall beyond the cutoff, against 10% of group&nbsp;B&rsquo;s.</figcaption>
+      </figure>
+
+      <p>Nobody ever voted for &ldquo;calibration at the price of equal errors&rdquo;. The choice was made implicitly, when points 1 and 2 were accepted.</p>
+
+      <h2 id="room">4. There is more room than it seems<a class="headerlink" href="#room" title="Permanent link">&para;</a></h2>
+
+      <p>If calibration and the cutoff are fixed, is there anything left to decide? More than it seems, because the model itself is not fixed. We already reject models that are &ldquo;best&rdquo; by AUC, every time we build one. We do not want 20&nbsp;000 variables, only a few dozen. The model has to be stable over time (PSI). The directions of its relationships have to make sense. Data has a cost and an availability. The result has to be explainable to the customer (GDPR, CCD2). We are choosing one model out of many admissible ones anyway, so <strong>model quality within groups can be one more selection criterion</strong>.</p>
+
+      <p><strong>The Rashomon effect.</strong> How many admissible models are there? Breiman (2001) gave the phenomenon its name: many different models describe the same data about equally well. Black, Raghavan &amp; Barocas (2022) call it model multiplicity. On the synthetic portfolio I trained 300 models, each on a random set of six to ten of the sixteen candidate features. The algorithm, the data and the cutoff are the same throughout.</p>
+
+      <figure>
+        <img src="/assets/img/fair/rashomon-light.svg#only-light" alt="Scatter of 300 models: overall Gini against the approval gap between groups; models within one Gini point of the current one differ widely in the gap" loading="lazy">
+        <img src="/assets/img/fair/rashomon-dark.svg#only-dark" alt="Scatter of 300 models: overall Gini against the approval gap between groups; models within one Gini point of the current one differ widely in the gap" loading="lazy">
+        <figcaption>Same power, different disparity. Each dot is a model built on a different feature set. 77 of the 300 are within one Gini point of the current model (shaded band), and their approval gap runs from 18 to 37 points. The 37 that understate group&nbsp;A&rsquo;s PD by more than 5% (triangles) have an average gap of 27 points. The 40 that stay calibrated average 32 points and still span 29 to 37.</figcaption>
+      </figure>
+
+      <p>Three things are in that picture. Inside the band the power is practically the same and the disparity clearly is not. The lowest disparity belongs to models that understate group&nbsp;A&rsquo;s PD, a milder form of the &ldquo;repair&rdquo; from the previous section, and the calibration requirement rules them out. And among the calibrated models a choice still exists.</p>
+
+      <p><strong>Crafting: from a feature to a feature set.</strong> That choice can be made on purpose. Set&nbsp;1 is the current model: the whole bureau report plus two shopping features. Set&nbsp;2 is picked from the band under three conditions: calibrated in both groups, sex no easier to recover than from set&nbsp;1, and the best ranking power inside group&nbsp;A. It ends up with three bureau features and five shopping features. Group&nbsp;A has a thin credit file. The bureau says little about it, and shopping behaviour says more.</p>
+
+      <figure>
+        <img src="/assets/img/fair/crafting-light.svg#only-light" alt="Gini of two feature sets overall, in group A and in group B: equal overall, set 2 higher in group A and lower in group B" loading="lazy">
+        <img src="/assets/img/fair/crafting-dark.svg#only-dark" alt="Gini of two feature sets overall, in group A and in group B: equal overall, set 2 higher in group A and lower in group B" loading="lazy">
+        <figcaption>Two feature sets with the same overall power, both calibrated: in each group the mean PD is within 3% of the observed default rate. Set&nbsp;2 gives up 5 Gini points in group&nbsp;B (43.0 to 37.9) and gains almost 8 in group&nbsp;A (31.2 to 38.8). Overall it moves from 44.2 to 43.6.</figcaption>
+      </figure>
+
+      <div class="md-table-wrap">
+      <table>
+        <thead><tr><th></th><th>Set&nbsp;1</th><th>Set&nbsp;2</th></tr></thead>
+        <tbody>
+          <tr><td>Good clients rejected, group&nbsp;A</td><td>42.2%</td><td><strong>39.6%</strong></td></tr>
+          <tr><td>Bad clients approved, group&nbsp;A</td><td>35.4%</td><td>32.3%</td></tr>
+          <tr><td>Good clients rejected, group&nbsp;B</td><td>9.9%</td><td>8.9%</td></tr>
+          <tr><td>Bad clients approved, group&nbsp;B</td><td>68.3%</td><td><strong>73.8%</strong></td></tr>
+          <tr><td>AUC of recovering sex from the features</td><td>0.66</td><td>0.64</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>Fewer of group&nbsp;A&rsquo;s good clients are rejected, and fewer of its bad ones approved. The price is paid in group&nbsp;B, where the model now sees less: 74% of its bad clients get through instead of 68%. The approval gap itself hardly moves, from 33.6 to 32.9 points. What changed is not how many people in group&nbsp;A are approved but which ones. And because set&nbsp;2 leans on shopping data, the sex&#8209;reconstruction test is repeated after the change, as after every change. The gain in A has a price in B. That is a decision, and it has to be written down.</p>
+
+      <h2 id="documented">5. A documented choice<a class="headerlink" href="#documented" title="Permanent link">&para;</a></h2>
+
+      <p>Every &ldquo;technical&rdquo; decision in this note had someone paying for it:</p>
+
+      <div class="md-table-wrap">
+      <table>
+        <thead><tr><th>Technical decision</th><th>Who bears the cost</th></tr></thead>
+        <tbody>
+          <tr><td>Reference population</td><td>the groups that disappear in the funnel</td></tr>
+          <tr><td>Reject inference, yes or no</td><td>the rejected</td></tr>
+          <tr><td>Calibrated PD and a single cutoff</td><td>the group with the higher default rate</td></tr>
+          <tr><td>Removing a variable</td><td>the group the model recognises through proxies</td></tr>
+          <tr><td>Selection of features and model</td><td>the group the model separates worse</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>Each of these decisions can be defended. None of them follows from the data alone.</p>
+
+      <p><strong>What a documented choice looks like.</strong> An entry in the model development report, one for each decision. For the choice of feature set above:</p>
+
+      <div class="md-table-wrap">
+      <table>
+        <thead><tr><th colspan="2">D7: choice of feature set</th></tr></thead>
+        <tbody>
+          <tr><td>Options</td><td>set&nbsp;1 (current) or set&nbsp;2 (better in group&nbsp;A); Gini 44.2 against 43.6</td></tr>
+          <tr><td>Choice</td><td><strong>set&nbsp;2</strong></td></tr>
+          <tr><td>Justification</td><td>the same power, calibration preserved; good clients rejected in group&nbsp;A: 42.2% &rarr; 39.6%</td></tr>
+          <tr><td>Who bears the cost</td><td><strong>group&nbsp;B and the portfolio</strong>; bad clients approved in group&nbsp;B: 68.3% &rarr; 73.8%</td></tr>
+          <tr><td>Measure and threshold</td><td>Gini in group&nbsp;A and in group&nbsp;B, default rate among the approved in group&nbsp;B; outside the tolerance: alert and review</td></tr>
+          <tr><td>Review</td><td>at recalibration, after 12 months at the latest</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p><strong>We also watch what we do not optimise.</strong> Equal approval rates were not the aim of that choice, but we watch how the gap changes. It can be computed on every applicant, without waiting for repayment. The reference point is the level on the day the model was approved, not zero. Leaving the tolerance band means an alert and a review.</p>
+
+      <figure>
+        <img src="/assets/img/fair/monitoring-light.svg#only-light" alt="Monthly approval gap between groups over 24 months with a tolerance band; months 17 and 18 leave the band" loading="lazy">
+        <img src="/assets/img/fair/monitoring-dark.svg#only-dark" alt="Monthly approval gap between groups over 24 months with a tolerance band; months 17 and 18 leave the band" loading="lazy">
+        <figcaption>Twenty&#8209;four months of the approval gap for set&nbsp;2, with 20&nbsp;000 applicants a month. The level at approval is 33 points and the tolerance is &plusmn;3. In months 17 and 18 a campaign brings in riskier applicants from group&nbsp;A, and the gap reaches 41 points.</figcaption>
+      </figure>
+
+      <p>A conscious choice includes knowing what it costs, and noticing when the cost goes up.</p>
+
+      <p><strong>The deliverable is a recorded choice, not a &ldquo;fair model&rdquo;.</strong></p>
+
+      <ul>
+        <li><strong>We do not declare a &ldquo;fair model&rdquo;.</strong> We declare which definition we chose and what it costs us.</li>
+        <li><strong>We write down every decision.</strong> What the options were, what we chose, why, and who bears the cost.</li>
+        <li><strong>Data science gives the options, the business decides.</strong> The choice of values does not belong to the modelling team.</li>
+      </ul>
+
+      <p>That is also what Annex&nbsp;IV asks the technical documentation to contain: the design choices, the trade&#8209;offs and the metrics for discriminatory impact.</p>
+
+      <h2 id="beyond-scoring">Beyond scoring: what transfers<a class="headerlink" href="#beyond-scoring" title="Permanent link">&para;</a></h2>
+
+      <p>Scoring is a special case, but the lessons are about <em>decisions</em>, not about the algorithm.</p>
+
+      <div class="md-table-wrap">
+      <table>
+        <thead><tr><th>Lesson</th><th>High&#8209;risk systems</th><th>Ordinary ML</th><th>LLMs</th></tr></thead>
+        <tbody>
+          <tr><td>Every definition of fairness is a choice</td><td>yes</td><td>yes</td><td>yes</td></tr>
+          <tr><td>We measure only the people we can see</td><td>yes</td><td>yes</td><td>partly</td></tr>
+          <tr><td>Removing a feature does not remove it</td><td>yes</td><td>yes</td><td>yes</td></tr>
+          <tr><td>Many equally good models exist</td><td>yes</td><td>yes</td><td>yes</td></tr>
+          <tr><td>Calibration chooses for us</td><td>partly</td><td>no</td><td>no</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>Only the last row is specific to risk models: a calibrated probability and a single cutoff are requirements of credit risk, not of every system that decides about people. And Art.&nbsp;4a allows bias to be examined on sensitive data outside the high&#8209;risk category too.</p>
+
+      <div class="admonition info">
+        <p class="admonition-title">Reproduce the figures</p>
+        <p>Every figure and every simulation number on this page comes from one seeded script: synthetic applicants in two groups, XGBoost PD models on different feature sets, matplotlib. <a href="/scripts/figures/fair_gen_figs.py">fair_gen_figs.py</a>. The 100&#8209;client example is plain arithmetic, as in the talk. The data are synthetic and say nothing about any real lender&rsquo;s portfolio; what I say about our own practice comes from the talk, not from the simulation.</p>
+      </div>
+
+      <p>This note is the written version of my Data Science Summit 2026 talk in Warsaw, <em>Fairness to wyb&oacute;r, nie metryka: wyzwania debiasingu modeli i gdzie jest pole manewru</em> (given in Polish). Slides: <a href="https://github.com/wlazlod/conference-talks/blob/main/2026-11-27-DSS/fairness-to-wybor-nie-metryka.pdf">Fairness to wyb&oacute;r, nie metryka (PDF)</a> &middot; all talks: <a href="https://github.com/wlazlod/conference-talks">github.com/wlazlod/conference-talks</a>.</p>
+
+      <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+
+      <ul>
+        <li>Regulation (EU) 2024/1689 (AI Act): Art.&nbsp;4a, 10, 11, Annex&nbsp;III point&nbsp;5(b), Annex&nbsp;IV.</li>
+        <li>Regulation (EU) 2026/1744 (Digital Omnibus on AI).</li>
+        <li>Directive (EU) 2023/2225 (CCD2), Art.&nbsp;6 and 18; the Polish implementing act was still in progress in November 2026.</li>
+        <li>Regulation (EU) 2016/679 (GDPR), Art.&nbsp;9.</li>
+        <li>CEN&#8209;CENELEC JTC&nbsp;21, &ldquo;Final stretch before the publication of harmonized standards in support of the AI Act&rdquo;, 28&nbsp;October 2026.</li>
+        <li>Kleinberg, Mullainathan &amp; Raghavan (2017), <a href="https://arxiv.org/abs/1609.05807">Inherent Trade&#8209;Offs in the Fair Determination of Risk Scores</a>.</li>
+        <li>Chouldechova (2017), <a href="https://arxiv.org/abs/1610.07524">Fair Prediction with Disparate Impact</a>.</li>
+        <li>Kleinberg, Ludwig, Mullainathan &amp; Rambachan (2018), Algorithmic Fairness.</li>
+        <li>Chen, Kallus, Mao, Svacha &amp; Udell (2019), <a href="https://arxiv.org/abs/1811.11154">Fairness Under Unawareness: Assessing Disparity When Protected Class Is Unobserved</a>.</li>
+        <li>Lakkaraju, Kleinberg, Leskovec, Ludwig &amp; Mullainathan (2017), The Selective Labels Problem.</li>
+        <li>Breiman (2001), Statistical Modeling: The Two Cultures.</li>
+        <li>Black, Raghavan &amp; Barocas (2022), Model Multiplicity: Opportunities, Concerns, and Solutions.</li>
+      </ul>
+
+      <details class="cite">
+        <summary>Cite this note (BibTeX)</summary>
+        <div class="highlight"><pre><code>@misc{wlazlo2026fairnesschoice,
+  author       = {Wlaz{\l}o, Daniel},
+  title        = {Fairness Is a Choice, Not a Metric},
+  year         = {2026},
+  month        = nov,
+  howpublished = {datadeer.pl},
+  url          = {https://datadeer.pl/notes/fairness-is-a-choice.html}
+}</code></pre></div>
+      </details>
+
+    </div>
+  </article>
+
+</div>
+</main>
+
+<footer class="md-footer">
+  <nav class="md-footer__inner md-grid" aria-label="Footer">
+    <a href="/notes/four-questions-responsible-ai.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Four questions before an algorithm decides about people">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      <div class="md-footer__title">
+        <span class="md-footer__direction">Previous</span>
+        Four questions before an algorithm decides about people
+      </div>
+    </a>
+  </nav>
+  <div class="md-footer-meta">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">&copy; 2026 Daniel Wlazło &middot; styled after <a href="https://squidfunk.github.io/mkdocs-material/">Material for MkDocs</a></div>
+      <div class="md-footer-social">
+        <a href="https://github.com/wlazlod" title="GitHub" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg></a>
+        <a href="https://www.linkedin.com/in/danielwlazlorobots/" title="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a>
+        <a href="https://orcid.org/0009-0003-1984-8183" title="ORCID" aria-label="ORCID"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zM175.9 371.8h-29.8V180.2h29.8zm-14.9-217.6a19.6 19.6 0 1 1 19.6-19.6 19.64 19.64 0 0 1-19.6 19.6zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg></a>
+        <a href="mailto:daniel.wlazlo@datadeer.pl" title="Email" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>
